@@ -1,19 +1,19 @@
 class Solution {
     public int findNumbers(int[] nums) {
-        int evencount = 0 ; 
+        int count = 0 ; 
+        for(int i = 0 ; i < nums.length ; i ++){
+            int current = nums[i];
+            int  digits = 1 ;  
+            while(current/10!=0){
+                digits++;
+                current = current/10;
 
-        for(int i = 0 ; i<nums.length ; i++){
-            int countdigit = 0;
-            int num = nums[i];
-            while(num>0){
-                countdigit++;
-                num = num/10;
+
             }
-            if(countdigit%2==0){
-                evencount++;
+            if(digits%2==0){
+                count++;
             }
         }
-        return evencount;
-        
+        return count ; 
     }
 }

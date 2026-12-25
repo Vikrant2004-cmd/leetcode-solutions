@@ -1,20 +1,25 @@
 
 class Solution {
     public void duplicateZeros(int[] arr) {
-        int n = arr.length;
-
-        for (int i = 0; i < n; i++) {
-            if (arr[i] == 0) {
-                int j = n - 1;
-
-                while (j > i) {
-                    int temp = arr[j - 1];
-                    arr[j] = temp;
-                    j--;
+        int[] result = new int[arr.length];
+        for(int i = 0 ; i < arr.length ; i ++){
+            result[i] = arr[i];
+        }
+        int j = 0 ; 
+        for(int i = 0 ; i < arr.length ; i++){
+            if(result[j]==0){
+                arr[i] = 0 ;
+                if(i!=arr.length-1){
+                    arr[i+1]=0;
                 }
-
                 i++;
+                j++;
             }
+            else{
+                arr[i] = result[j];
+                j++;
+            }
+            
         }
     }
 }

@@ -1,18 +1,16 @@
 class Solution {
-    public int[] replaceElements(int[] arr) {
-        int greatest = arr[arr.length-1] ;
-        arr[arr.length-1] = -1;
-        for(int i = arr.length-2 ; i >=0 ; i--){
-            if(arr[i]>greatest){
-                int temp = arr[i];
-                arr[i] = greatest ; 
+    public int[] replaceElements(int[] nums ) {
+        int greatest = nums[nums.length-1];
+        nums[nums.length-1] = -1;
+        for(int i = nums.length-2 ; i>= 0 ; i--){
+            int temp = nums[i];
+            nums[i] = greatest ; 
+            if(temp> greatest){
                 greatest = temp;
             }
-            else{
-                arr[i] = greatest;
-            }
 
+            
         }
-        return arr;
+        return nums; 
     }
 }

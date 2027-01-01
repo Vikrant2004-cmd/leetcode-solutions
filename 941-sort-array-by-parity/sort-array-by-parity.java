@@ -1,22 +1,18 @@
 class Solution {
     public int[] sortArrayByParity(int[] nums) {
-        if(nums.length==1){
-            return nums;
-        }
-        int[] sortedarray = new int[nums.length];
-        int evenplace = 0;
-        int oddplace = sortedarray.length-1;
-        for(int i = 0 ; i < nums.length ; i++ ){
+        int[] result = new int[nums.length];
+        int j = 0 ; 
+        int k = nums.length-1;
+        for(int i = 0 ; i < nums.length ; i ++){
             if(nums[i]%2==0){
-                sortedarray[evenplace]=nums[i];
-                evenplace++;
+                result[j] = nums[i];
+                j++;
             }
             else{
-                sortedarray[oddplace]=nums[i];
-                oddplace--;
+                result[k] = nums[i];
+                k--;
             }
         }
-        return sortedarray;
-        
+        return result ; 
     }
 }

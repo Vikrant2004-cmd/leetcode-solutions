@@ -1,20 +1,22 @@
 class Solution {
     public int thirdMax(int[] nums) {
+
         Arrays.sort(nums);
-
-        int count = 1;
-        int max = nums[nums.length - 1];
-
-        for (int i = nums.length - 2; i >= 0; i--) {
-            if (nums[i] != nums[i + 1]) {
-                count++;
-
-                if (count == 3) {
-                    return nums[i];
-                }
+        int j = 1 ;
+        int current = nums[0];
+        for(int i = 1 ; i < nums.length ; i++){
+            if(nums[i]!=current){
+                nums[j] = nums[i];
+                current = nums[i];
+                j++;
             }
+            
         }
-
-        return max;
+        if(j>=3){
+            return nums[j-3];
+        }
+        else{
+            return nums[nums.length-1];
+        }
     }
 }
